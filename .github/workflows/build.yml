@@ -1,0 +1,30 @@
+name: Build Pires ISO
+
+on:
+  workflow_dispatch:
+
+jobs:
+  build:
+    runs-on: ubuntu-22.04
+    timeout-minutes: 180
+    steps:
+      - name: Baixar os arquivos do repositorio
+        uses: actions/checkout@v4
+
+      - name: Instalar ferramentas
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y xorriso squashfs-tools
+
+      - name: Construir o Pires.iso
+        run: |
+          chmod +x build-pires.sh
+          ./build-pires.sh
+
+      - name: Guardar o Pires.iso para download
+        uses: actions/upload-artifact@v4
+        with:
+          name: Pires-ISO
+          path: /mnt/pires-work/Pires.iso
+          compression-level: 0
+          retention-days: 3
